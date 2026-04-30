@@ -7,8 +7,9 @@ from langchain_core.prompts import ChatPromptTemplate
 
 app = Flask(__name__)
 
-# Set your API key
-os.environ["OPENROUTER_API_KEY"] = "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"
+# The API key is read from the OPENROUTER_API_KEY environment variable.
+if not os.getenv("OPENROUTER_API_KEY"):
+    print("Warning: OPENROUTER_API_KEY not found in environment variables.")
 
 # Initialize model
 model = init_chat_model(
